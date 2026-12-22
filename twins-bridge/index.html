@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twins Bridge — Local Agent Bridge for Gemini &amp; Google AI Studio</title>
+  <meta name="description" content="Connect Google Gemini and Google AI Studio web chats to a user-controlled local loopback MCP companion with minimal permissions, IndexedDB pairing isolation, and shell off by default.">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="canonical" href="https://andrewngcanton-gif.github.io/twins-bridge/">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="./icon.svg" alt="Twins Bridge logo" width="34" height="34">
+        <span>Twins Bridge</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#security">Security</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#open-core">Open-Core</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-icon" src="./icon.svg" alt="Twins Bridge icon" width="76" height="76">
+      <div class="hero-badge">v0.1.0 &middot; Loopback-only MCP Streamable HTTP</div>
+      <h1>Local Agent Bridge for Google Gemini &amp; Google AI Studio</h1>
+      <p class="hero-subtitle">
+        Connect your Gemini and AI Studio web chats to a user-controlled local MCP companion —
+        zero developer cloud servers, minimal browser permissions, and workspace-confined tools by default.
+      </p>
+      <div class="cta-row">
+        <!-- CWS_STORE_URL_PLACEHOLDER: Replace with live Chrome Web Store URL after Public release -->
+        <span class="btn btn-disabled" aria-disabled="true">
+          <span class="dot" aria-hidden="true"></span>
+          Chrome Web Store &mdash; Coming Soon
+        </span>
+        <a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
+        <a class="btn btn-ghost" href="mailto:andrewngcanton@gmail.com">Support</a>
+      </div>
+    </section>
+
+    <section class="section" id="security">
+      <h2 class="section-title">Security &amp; Privacy Architecture</h2>
+      <p class="section-lead">
+        Built with narrow boundaries so your source code, project files, and pairing secrets stay under your control.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag tag--sky">Transport</span>
+          <h3>Loopback-Only MCP</h3>
+          <p>
+            Runtime MCP traffic between the extension, local companion gateway, and local runtime stays strictly on
+            <code>127.0.0.1</code> / <code>localhost</code> / <code>[::1]</code> via Streamable HTTP
+            (default <code>http://127.0.0.1:3006/mcp</code>). Zero developer cloud servers or public MCP tunnels.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag tag--emerald">Permissions</span>
+          <h3>Minimal Browser Scope</h3>
+          <p>
+            Requests only <code>storage</code>, <code>clipboardWrite</code>, and <code>alarms</code>, scoped strictly to
+            <code>gemini.google.com</code>, <code>aistudio.google.com</code>, <code>127.0.0.1</code>, and
+            <code>localhost</code>. Zero telemetry in standard production builds.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag tag--amber">Secrets</span>
+          <h3>Isolated Pairing Token</h3>
+          <p>
+            Pairing tokens are entered solely on the extension&rsquo;s own Options page and stored in
+            extension-isolated IndexedDB (<code>twins-bridge-secrets</code>) &mdash; never placed in web page DOM or
+            <code>chrome.storage.local</code>.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag tag--sky">Tools</span>
+          <h3>4 Safe Tools &amp; Shell Off</h3>
+          <p>
+            Exposes 4 workspace-confined tools by default (<code>list_projects</code>, <code>search_project_texts</code>,
+            <code>read_files</code>, <code>edit_project_files</code>). Shell execution is disabled unless you explicitly
+            pass <code>--allow-shell</code>, and a mandatory pre-execution disclosure dialog runs before the first tool call.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart">
+      <h2 class="section-title">Quick Start</h2>
+      <p class="section-lead">
+        Pair Twins Bridge with a local project directory in three steps (requires Node.js &ge; 18).
+      </p>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Start the local companion</h3>
+            <p>Launch the pinned companion gateway pointing at your project directory:</p>
+            <pre><code>npx -y twins-bridge@0.1.0 --workspace /path/to/your/project</code></pre>
+            <p style="margin-top: 0.6rem;">Default tools enabled:</p>
+            <div class="tool-pills">
+              <code>list_projects</code>
+              <code>search_project_texts</code>
+              <code>read_files</code>
+              <code>edit_project_files</code>
+            </div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Pair inside the Extension Options page</h3>
+            <p>
+              Copy the printed pairing token (<code>tb_...</code>) from your terminal, open Twins Bridge
+              <strong>Options &rarr; Companion pairing</strong>, paste the token, and click <strong>Save &amp; Pair</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Inject instructions &amp; run tools on Gemini or AI Studio</h3>
+            <p>
+              Open <a href="https://gemini.google.com" rel="noopener noreferrer">gemini.google.com</a> or
+              <a href="https://aistudio.google.com" rel="noopener noreferrer">aistudio.google.com</a>, click
+              <strong>Insert</strong> in the Twins Bridge MCP popover near the composer, ask the model to inspect your
+              project, and click <strong>Run</strong> on the rendered tool card (auto switches are all OFF by default).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>First-run runtime provisioning &amp; offline mode:</strong>
+        When launched without <code>--webcodex-runtime-dir</code> (or <code>TWINS_BRIDGE_WEBCODEX_DIR</code>), the
+        <code>twins-bridge</code> npm launcher downloads and SHA-256-verifies the official unmodified
+        <strong>WebCodex <code>v0.5.1</code></strong> archive over HTTPS from GitHub Releases
+        (<code>github.com/yyjeqhc/webcodex</code>). The browser extension itself never performs this download.
+        Use <code>--read-only</code> for read-only workspace tools or <code>--allow-shell</code> to opt in to shell/job tools.
+      </div>
+    </section>
+
+    <section class="section" id="open-core">
+      <h2 class="section-title">Open-Core &amp; Attribution</h2>
+      <p class="section-lead">
+        Twins Bridge keeps clear boundaries between the commercial Chrome Web Store release and open-source components.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag tag--amber">Commercial Edition</span>
+          <h3>Twins Bridge</h3>
+          <p>
+            Packaged Chrome Web Store distribution governed by its proprietary End-User License Agreement (EULA),
+            featuring one-click store installation, isolated pairing security, and the local loopback companion gateway.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag tag--emerald">Open Source (GPL-3.0)</span>
+          <h3>MCP-SuperAssistant-G</h3>
+          <p>
+            Want to build from source or customize under GPL-3.0? Visit the community open-source repository
+            <a href="https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G" rel="noopener noreferrer">andrewngcanton-gif/MCP-SuperAssistant-G</a>.
+          </p>
+        </article>
+      </div>
+      <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+        Attribution: Includes MIT-licensed upstream code from
+        <a href="https://github.com/srbhptl39/MCP-SuperAssistant" rel="noopener noreferrer">MCP SuperAssistant</a>
+        by Saurabh Patel. Official unmodified
+        <a href="https://github.com/yyjeqhc/webcodex" rel="noopener noreferrer">WebCodex <code>v0.5.1</code></a>
+        binaries are licensed separately under the Apache License, Version 2.0 (Apache-2.0). Full third-party notices
+        are bundled inside the extension and companion packages.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Twins Bridge (<code>andrewngcanton-gif</code>)</span>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G" rel="noopener noreferrer">MCP-SuperAssistant-G (GPL-3.0)</a>
+        <a href="mailto:andrewngcanton@gmail.com">andrewngcanton@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

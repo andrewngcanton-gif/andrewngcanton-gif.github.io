@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twins Bridge Privacy Policy</title>
+  <meta name="description" content="Official privacy policy for the Twins Bridge Chrome extension and local loopback companion.">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="canonical" href="https://andrewngcanton-gif.github.io/twins-bridge/privacy.html">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container container--narrow header-inner">
+      <a class="brand" href="./">
+        <img src="./icon.svg" alt="Twins Bridge logo" width="34" height="34">
+        <span>Twins Bridge</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="./privacy.html" aria-current="page">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container--narrow policy-shell">
+    <article class="policy-card">
+      <h1>Twins Bridge Privacy Policy</h1>
+      <p class="policy-meta">
+        <strong>Effective Date:</strong> December 15, 2026<br>
+        <strong>Publisher:</strong> Twins Bridge (<code>andrewngcanton-gif</code>)
+      </p>
+
+      <h2>1. Overview &amp; Single Purpose</h2>
+      <p>
+        Twins Bridge is a browser extension with a single purpose: connecting <strong>Google Gemini</strong>
+        (<code>gemini.google.com</code>) and <strong>Google AI Studio</strong> (<code>aistudio.google.com</code>)
+        web sessions to a user-controlled, local loopback <strong>Model Context Protocol (MCP)</strong> companion
+        (<code>http://127.0.0.1</code> or <code>http://localhost</code> over Streamable HTTP) so you can run local
+        development tools from supported AI chat interfaces.
+      </p>
+
+      <h2>2. Data We Do NOT Collect</h2>
+      <p>
+        The developer of Twins Bridge does <strong>not</strong> operate any cloud server that receives, stores, or
+        processes:
+      </p>
+      <ul>
+        <li>Your source code, local project files, or local command outputs</li>
+        <li>Tool call arguments or tool execution results</li>
+        <li>Your AI chat prompts, responses, or conversation history</li>
+        <li>Browsing history or content from unrelated tabs</li>
+      </ul>
+
+      <h2>3. How Local Tool Data Flows</h2>
+      <ul>
+        <li>
+          <strong>Loopback-only MCP runtime transport &amp; zero public MCP tunnels:</strong> Runtime MCP
+          communication between the Twins Bridge extension and the local companion gateway&mdash;as well as between the
+          gateway and the local WebCodex runtime&mdash;is strictly restricted to local loopback addresses
+          (<code>127.0.0.1</code>, <code>localhost</code>, <code>[::1]</code>) over <code>http://</code> Streamable
+          HTTP with zero public MCP tunnels or cloud relays. Connections to arbitrary remote MCP servers are blocked.
+        </li>
+        <li>
+          <strong>First-run companion runtime download (npm launcher only):</strong> Separately from local MCP runtime
+          traffic, when you launch the <code>twins-bridge</code> npm CLI for the first time without an offline runtime
+          directory (<code>--webcodex-runtime-dir</code> / <code>TWINS_BRIDGE_WEBCODEX_DIR</code>), the launcher
+          downloads and SHA-256-verifies the official unmodified WebCodex <code>v0.5.1</code> binary archive over
+          HTTPS from GitHub Releases (<code>github.com/yyjeqhc/webcodex</code>) into your local cache directory.
+        </li>
+        <li>
+          <strong>Shell execution disabled by default:</strong> In the local companion/gateway, shell execution tools
+          are disabled by default and are exposed only when you explicitly opt in via <code>--allow-shell</code>.
+        </li>
+        <li>
+          <strong>First-run pre-execution disclosure:</strong> Before any local tool executes for the first time, Twins
+          Bridge displays a disclosure dialog explaining how local tool results appear inside the active AI web page and
+          how the three optional automation switches (<strong>Auto Execute</strong>, <strong>Auto Insert</strong>,
+          <strong>Auto Submit</strong>) work.
+        </li>
+        <li>
+          <strong>Third-party AI platforms:</strong> When you execute a local tool (manually via <strong>Run</strong> /
+          <strong>Run again</strong>, or via opt-in <strong>Auto Execute</strong>), the returned output is rendered
+          inside a result card on the active Google Gemini or Google AI Studio page. Once inserted into the composer or
+          submitted, that content is transmitted directly to Google and is governed by Google&rsquo;s Privacy Policy and
+          Terms of Service.
+        </li>
+      </ul>
+
+      <h2>4. Local Storage</h2>
+      <p>
+        Twins Bridge stores your configuration locally in your browser via <code>chrome.storage.local</code>, including:
+      </p>
+      <ul>
+        <li>Local loopback MCP server URL (default <code>http://127.0.0.1:3006/mcp</code>)</li>
+        <li>Interface language preference and UI layout/theme preferences</li>
+        <li>Tool enablement toggles and custom instructions</li>
+        <li>Automation delay preferences</li>
+        <li>First-run execution disclosure confirmation version and UTC timestamp</li>
+      </ul>
+      <p>
+        Twins Bridge also stores your optional local companion pairing token in
+        <strong>extension-isolated IndexedDB</strong> (<code>twins-bridge-secrets</code>), bound strictly to your
+        configured local loopback endpoint. This IndexedDB store is inaccessible to web pages, never synced to the cloud,
+        and never transmitted off-device.
+      </p>
+      <p>
+        This data remains on your device and is never sold, rented, or transferred to third parties.
+      </p>
+
+      <h2>5. Diagnostics &amp; Analytics</h2>
+      <p>
+        Production builds without configured analytics keys send <strong>zero</strong> telemetry or diagnostic requests.
+        If a build is configured with optional anonymous usage counters, you may disable them at any time in
+        <strong>Settings &rarr; Usage statistics</strong>. Even when enabled, anonymous counters never include chat
+        transcripts, local file contents, page content, URLs, tool names, or tool arguments.
+      </p>
+
+      <h2>6. Permissions Summary</h2>
+      <p>
+        Twins Bridge requests only the minimum permissions required for its single purpose:
+      </p>
+      <ul>
+        <li><code>storage</code>: Persist local settings, custom instructions, tool preferences, and first-run disclosure status.</li>
+        <li><code>clipboardWrite</code>: Copy generated instructions, setup commands, or tool results when you click Copy.</li>
+        <li><code>alarms</code>: Schedule periodic background maintenance and optional anonymous diagnostic heartbeats (only when analytics are configured and enabled in a build).</li>
+        <li>Host permissions (<code>*://*.gemini.google.com/*</code>, <code>*://*.aistudio.google.com/*</code>): Inject the Twins Bridge sidebar and tool-execution cards only on supported AI platforms.</li>
+        <li>Host permissions (<code>http://127.0.0.1/*</code>, <code>http://localhost/*</code>): Communicate with your local loopback MCP companion over Streamable HTTP.</li>
+      </ul>
+
+      <h2>7. Data Deletion &amp; Contact</h2>
+      <ul>
+        <li><strong>Reset disclosure confirmation:</strong> Open Twins Bridge <strong>Settings</strong> and click <strong>Reset confirmation</strong> at any time to re-enable the first-run disclosure prompt.</li>
+        <li><strong>Forget companion pairing:</strong> Open Twins Bridge <strong>Settings</strong> and click <strong>Forget pairing</strong> at any time to immediately delete the stored pairing token from IndexedDB.</li>
+        <li><strong>Delete all local data:</strong> Uninstalling Twins Bridge from your browser immediately removes all data stored in <code>chrome.storage.local</code> and IndexedDB.</li>
+        <li><strong>Contact:</strong> For privacy or support inquiries, contact the publisher (Twins Bridge, <code>andrewngcanton-gif</code>) by email at <a href="mailto:andrewngcanton@gmail.com">andrewngcanton@gmail.com</a>.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container container--narrow footer-inner">
+      <span>&copy; 2026 Twins Bridge (<code>andrewngcanton-gif</code>)</span>
+      <div class="footer-links">
+        <a href="./">Overview</a>
+        <a href="mailto:andrewngcanton@gmail.com">andrewngcanton@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
