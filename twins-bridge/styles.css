@@ -313,6 +313,44 @@ pre code {
   font-size: 0.94rem;
 }
 
+.card--highlight {
+  border-color: color-mix(in srgb, var(--amber) 58%, transparent);
+  background: linear-gradient(180deg, var(--amber-soft), var(--surface) 58%);
+  grid-column: 1 / -1;
+}
+
+.card--highlight h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.warn-inline {
+  margin-top: 0.7rem !important;
+  color: var(--text) !important;
+  font-size: 0.9rem !important;
+  font-weight: 600;
+}
+
+.flags-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.flag-row {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.flag-row code {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
 .tag {
   display: inline-block;
   font-size: 0.72rem;

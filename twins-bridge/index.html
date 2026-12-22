@@ -19,6 +19,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#security">Security</a>
         <a href="#quickstart">Quick Start</a>
+        <a href="#cli-modes">CLI Modes</a>
         <a href="#open-core">Open-Core</a>
         <a href="./privacy.html">Privacy Policy</a>
       </nav>
@@ -100,7 +101,7 @@
           <div class="step-num">1</div>
           <div class="step-body">
             <h3>Start the local companion</h3>
-            <p>Launch the pinned companion gateway pointing at your project directory:</p>
+            <p>Launch the pinned companion gateway pointing at your project directory (omit <code>--workspace</code> to use the current directory):</p>
             <pre><code>npx -y twins-bridge@0.1.0 --workspace /path/to/your/project</code></pre>
             <p style="margin-top: 0.6rem;">Default tools enabled:</p>
             <div class="tool-pills">
@@ -141,7 +142,88 @@
         <code>twins-bridge</code> npm launcher downloads and SHA-256-verifies the official unmodified
         <strong>WebCodex <code>v0.5.1</code></strong> archive over HTTPS from GitHub Releases
         (<code>github.com/yyjeqhc/webcodex</code>). The browser extension itself never performs this download.
-        Use <code>--read-only</code> for read-only workspace tools or <code>--allow-shell</code> to opt in to shell/job tools.
+      </div>
+    </section>
+
+    <section class="section" id="cli-modes">
+      <h2 class="section-title">CLI Modes &amp; Options</h2>
+      <p class="section-lead">
+        Copy-ready commands for full local development (shell + async jobs), multi-workspace sessions, read-only audits, and offline usage.
+      </p>
+
+      <div class="grid">
+        <article class="card card--highlight">
+          <span class="tag tag--amber">Opt-In &middot; 7 Tools &middot; Full Local Dev</span>
+          <h3><strong>Enable Shell &amp; Async Jobs (<code>--allow-shell</code>)</strong></h3>
+          <p>
+            Adds <code>run_shell</code>, <code>observe_jobs</code>, and <code>stop_job</code> on top of the 4 default
+            workspace tools so the model can run builds, tests, git commands, and background jobs.
+          </p>
+          <pre><code>npx -y twins-bridge@0.1.0 --workspace /path/to/project --allow-shell</code></pre>
+          <div class="tool-pills">
+            <code>run_shell</code>
+            <code>observe_jobs</code>
+            <code>stop_job</code>
+            <code>+ 4 default tools</code>
+          </div>
+          <p class="warn-inline">
+            Shell execution is OFF by default. When enabled with <code>--allow-shell</code>, commands run with your
+            current OS user&rsquo;s full permissions and are NOT confined to the workspace directory.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="tag tag--sky">Multi-Workspace</span>
+          <h3>Multiple Workspaces (<code>--workspace</code>, repeatable)</h3>
+          <p>
+            Mount up to 32 non-overlapping Git or non-Git directories in one session. Omit <code>--workspace</code> to
+            serve the current directory (<code>.</code>).
+          </p>
+          <pre><code>npx -y twins-bridge@0.1.0 --workspace /path/to/repo-a --workspace /path/to/notes-b</code></pre>
+        </article>
+
+        <article class="card">
+          <span class="tag tag--emerald">Read-Only &middot; 3 Tools</span>
+          <h3>Strict Read-Only Mode (<code>--read-only</code>)</h3>
+          <p>
+            Exposes only <code>list_projects</code>, <code>search_project_texts</code>, and <code>read_files</code>.
+            Disables file edits and cannot be combined with <code>--allow-shell</code>.
+          </p>
+          <pre><code>npx -y twins-bridge@0.1.0 --workspace /path/to/project --read-only</code></pre>
+        </article>
+
+        <article class="card" style="grid-column: 1 / -1;">
+          <span class="tag tag--sky">Additional Options</span>
+          <h3>Common Flags</h3>
+          <div class="flags-grid">
+            <div class="flag-row">
+              <code>--port &lt;port&gt;</code><br>
+              Custom local loopback port (default <code>3006</code>).
+            </div>
+            <div class="flag-row">
+              <code>--init-only --reset-token</code><br>
+              Rotate the pairing token offline; restart any running companion for the new token to take effect.
+            </div>
+            <div class="flag-row">
+              <code>--webcodex-runtime-dir &lt;dir&gt;</code><br>
+              Use a pre-provisioned offline WebCodex <code>v0.5.1</code> runtime directory with zero network requests
+              (also configurable via <code>TWINS_BRIDGE_WEBCODEX_DIR</code>).
+            </div>
+            <div class="flag-row">
+              <code>--help</code> / <code>--version</code><br>
+              Inspect all available CLI flags or print the installed version completely offline.
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="note-box">
+        <strong>First-run OS prompts (<code>v0.1.0</code> unsigned binaries):</strong>
+        <code>v0.1.0</code> native binaries are not yet commercially code-signed or Apple notarized.
+        <ul style="margin: 0.45rem 0 0; padding-left: 1.25rem;">
+          <li><strong>Windows SmartScreen:</strong> Click <strong>More info &rarr; Run anyway</strong> (中文界面：<strong>更多信息 &rarr; 仍要运行</strong>).</li>
+          <li><strong>macOS Gatekeeper:</strong> Open <strong>System Settings &rarr; Privacy &amp; Security &rarr; Allow Anyway</strong> (中文界面：<strong>系统设置 &rarr; 隐私与安全性 &rarr; 仍要允许</strong>), then re-run and confirm <strong>Open</strong>.</li>
+        </ul>
       </div>
     </section>
 
